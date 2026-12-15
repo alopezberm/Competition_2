@@ -1,0 +1,9 @@
+# Text files are stored with LF line endings in the repository and checked out with native endings.
+* text=auto
+
+# Binary artefacts (normally not versioned, listed for safety)
+*.npz binary
+*.npy binary
+*.pkl binary
+*.png binary
+*.pdf binary

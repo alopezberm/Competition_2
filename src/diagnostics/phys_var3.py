@@ -1,9 +1,10 @@
+"""Diagnostic: effect of the damping D (2 to 20 pu) on the simulated CCT: accuracy, AUC, false positives and
+negatives (quarter of the training events). D = 5 was chosen; see also sim_fidelity.py."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from phys_sim import *
 from build import load_feats
 from sklearn.metrics import roc_auc_score
-import sys
 Xtr, Xte, t, evtr, evte, sctr, scte = load_all()
 Xtr = fix_pmu(Xtr, evtr); sctr = fix_scada(sctr, evtr)
 TR, TE = load_feats()

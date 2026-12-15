@@ -13,6 +13,8 @@ code = lambda s: cells.append(nbf.v4.new_code_cell(s.strip('\n')))
 md(r"""
 # Transient-stability challenge: explained solution
 
+**Final result: 2nd of 20 on the private leaderboard (70.98); public leaderboard 71.88.**
+
 This notebook **contains the starter notebook** (data loading, one event, the scoring rule) and walks through the solution step by step.
 The heavy code lives in `src/` as plain Python modules; this notebook imports them and shows the intermediate results.
 
@@ -383,12 +385,12 @@ pd.DataFrame(rows, columns=["window", "events", "n", "log loss ensemble 04", "lo
 """)
 
 md(r"""
-With the 0 ms decisions of 05 kept, the CV goes from 65.53 to **65.74 (+0.21), better in 9 of 9 months**. The gain sits in the late windows (300–500 ms: 81→83, 86→88, 87→89 % of max). Using the model for all events would give 65.85 on average, but only 7 of 9 months improve and the 50 ms window gets worse, so we keep the rule fixed in advance.
+With the 0 ms decisions of 05 kept, the CV goes from 65.53 to **65.74 (+0.21), better in 9 of 9 months**. The gain sits in the late windows (300–500 ms: 81→83, 86→88, 87→89 % of max). Using the model for all events would give 65.85 on average, but only 7 of 9 months improve and the 50 ms window gets worse, so we keep the rule fixed in advance. These comparisons are reproduced by `src/diagnostics/eval_members.py`.
 """)
 
 md(r"""
 ## 9. Submissions
-`REBUILD = True` reproduces everything from scratch. Otherwise we load the files already written by `src/run_all.py`. Files are numbered in upload order. `submissions/descartadas/` holds files that must not be uploaded.
+`REBUILD = True` reproduces everything from scratch. Otherwise we load the files already written by `src/run_all.py`. Files are numbered in upload order. `submissions/discarded/` holds files that must not be uploaded.
 """)
 
 code(r"""
@@ -496,13 +498,13 @@ Target set at the start: CV ≈ 66–67. We reached 65.7, and after E the remain
 | # | Action | Windows it attacks | Expected CV gain | Cost / risk | Status |
 |---|---|---|---|---|---|
 | A | **Distillation for 0 ms**: train the 0 ms model on the 50 ms model's probability (it already "knows" the fault severity) instead of the noisy 0/1 label | 0 | +0.40, better in 9 of 9 months (0 ms: 10.7 → 14 % of max) | low | **done** (`src/distill.py`, submission 05) |
-| B | **Seed averaging in the CV** too (the final models already average 3 seeds), so the calibration matches the final models | all | +0 – 0.3 | low | **done, no gain**: one model alone goes from 63.97 to 64.51, but inside the ensemble it gives 65.38 (vs 65.53), worse in 6/9 months. The ensemble already averages away that variance |
-| C | **More diverse ensemble members** (deeper trees) | all | +0.1 – 0.3 | low | **done, no gain**: the deep-tree member scores 64.12 alone, and the ensemble with all members 65.47 (vs 65.53). The ensemble is saturated |
-| H | **Pseudo-labels** from confidently predicted test events (allowed: automatic, no human judgement) | all | ≈ 0 | medium | **assessed, not pursued**: 4,943 confident cleared test events, but only 13 unstable. They are easy fast-clearing cases that teach nothing about the stability boundary |
-| I | **Structured CCT model** (censored-data view, section 8b) as a member of a different kind, used for cleared events | 150 – 500 | +0.21, better in 9 of 9 months | medium | **done** (`src/cctboost.py`, submission 06) |
+| B | **Seed averaging in the CV** too (the final models already average 3 seeds), so the calibration matches the final models | all | +0 – 0.3 | low | **done, no gain**: one model alone goes from 63.97 to 64.51, but inside the ensemble it gives 65.38 (vs 65.53), worse in 6/9 months. The ensemble already averages away that variance (`src/diagnostics/eval_members.py`) |
+| C | **More diverse ensemble members** (deeper trees) | all | +0.1 – 0.3 | low | **done, no gain**: the deep-tree member scores 64.12 alone, and the ensemble with all members 65.47 (vs 65.53). The ensemble is saturated (`src/diagnostics/eval_members.py`) |
+| H | **Pseudo-labels** from confidently predicted test events (allowed: automatic, no human judgement) | all | ≈ 0 | medium | **assessed, not pursued**: 4,943 confident cleared test events, but only 13 unstable. They are easy fast-clearing cases that teach nothing about the stability boundary (`src/diagnostics/test_audit.py`) |
+| I | **Structured CCT model** (censored-data view, section 8b) as a member of a different kind, used for cleared events | 150 – 500 | +0.21, better in 9 of 9 months | medium | **done** (`src/cctboost.py`, submission 06) (`src/diagnostics/eval_members.py`) |
 | D | **Per-event dynamic calibration of the simulator**: fit inertia and mechanical power so the simulated fault-on angles match the PMU angles, then recompute the CCT | 100 – 500 | ≈ 0 in training | high | **tested and downgraded**: the simulated fault-on angle drift already matches the PMUs (correlation 0.94–0.95, ratio 0.98), and the mismatch adds no AUC (0.9734 → 0.9730). The CCT error comes from the post-clearing dynamics, so effort moves to E. Kept only for the G3 inertia in test |
-| E | **Simulator fidelity**, checked by simulating every training event at its true clearing time | 0 – 500 | ≈ 0 | medium | **done, no gain**. (1) The label uses a 6 s horizon and our simulator 1.5 s, but every simulated instability is first-swing (99 % before 1.1 s), so nothing changes. (2) Damping D=10 ranks the CCT slightly better than D=5 (1-D log loss 0.091 vs 0.094; agreement with the labels 96.2 vs 95.1 %), but the physics model's CV does not improve (63.87 vs 63.97, better in 4/9 months): the trees already correct that bias. Damping proportional to inertia is worse. (3) A 50-point grid of fault positions and resistances, integrated over their documented uniform distributions, gives the same 0 ms AUC as the 6-point grid (0.705 vs 0.704) and no gain in the distilled model (−0.16): the 0 ms window is at its limit, since what separates it from 50 ms (AUC 0.72 vs 0.91) is the random fault position and resistance |
-| F | **Test-period check**: ensemble vs physics-only probability by line and month in test, compared with the same ratio in training | test only | not measurable in CV | low | **done, no anomaly**: the ratios on the reclose lines (L5-7 1.03–1.18 vs 1.03 in training; L6-9 0.99–1.16 vs 0.98) and in December match training; the new line L5-6 (POTT, fast clearing) is near zero in both |
+| E | **Simulator fidelity**, checked by simulating every training event at its true clearing time | 0 – 500 | ≈ 0 | medium | **done, no gain**. (1) The label uses a 6 s horizon and our simulator 1.5 s, but every simulated instability is first-swing (99 % before 1.1 s), so nothing changes. (2) Damping D=10 ranks the CCT slightly better than D=5 (1-D log loss 0.091 vs 0.094; agreement with the labels 96.2 vs 95.1 %), but the physics model's CV does not improve (63.87 vs 63.97, better in 4/9 months): the trees already correct that bias. Damping proportional to inertia is worse. (3) A 50-point grid of fault positions and resistances, integrated over their documented uniform distributions, gives the same 0 ms AUC as the 6-point grid (0.705 vs 0.704) and no gain in the distilled model (−0.16): the 0 ms window is at its limit, since what separates it from 50 ms (AUC 0.72 vs 0.91) is the random fault position and resistance (`src/diagnostics/sim_fidelity.py`, `src/diagnostics/prior_0ms.py`) |
+| F | **Test-period check**: ensemble vs physics-only probability by line and month in test, compared with the same ratio in training | test only | not measurable in CV | low | **done, no anomaly**: the ratios on the reclose lines (L5-7 1.03–1.18 vs 1.03 in training; L6-9 0.99–1.16 vs 0.98) and in December match training; the new line L5-6 (POTT, fast clearing) is near zero in both (`src/diagnostics/test_audit.py`) |
 | G | **Freeze**, full rerun of `run_all.py`, choose the 2 finals with the rules of section 11 | – | – | – | **done**: the rerun from scratch reproduces the six uploaded files exactly (0 differing decisions in each). Finals: **06** (best CV) and **03** (best public score). Kaggle ranks the better of the two on the private board, so the second pick should hedge rather than duplicate: 05 differs from 06 in only 23 decisions, 03 in 448 (mostly the 0 ms window, where 03 has no distillation) |
 
 **Submission policy:** use the daily quota only for versions that passed CV (so far A → 05 and I → 06), record each one in `README.md`, and never tune on the public score.

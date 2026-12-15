@@ -9,7 +9,7 @@ GRID = [(a, r) for a in (0.1, 0.5, 0.9) for r in (0.0, 0.02)]
 
 
 def _sim(*args, T=TSIM, dt=DT, D=DAMP):
-    return physics.simulate(*args, T=T, dt=DT, D=DAMP)
+    return physics.simulate(*args, T=T, dt=dt, D=D)
 
 
 phys_sim.simulate = _sim

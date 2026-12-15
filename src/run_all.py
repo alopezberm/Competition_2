@@ -25,8 +25,8 @@ STEPS = [['build.py'], ['phys_feats.py'], ['model2.py'], ['model3.py'],
          ['ensemble.py', '04_ensemble_3models.csv', 'phys_noline', 'int', 'phys_noline_small'],
          ['distill.py', '05_ensemble_distilled_0ms.csv', '04_ensemble_3models.csv', 'phys_noline', 'int', 'phys_noline_small'],
          ['cctboost.py', 'cv'], ['cctboost.py', 'test'],
-         ['ensemble.py', 'descartadas/ensemble_cct_cleared_base.csv', 'phys_noline', 'int', 'phys_noline_small', '+cct'],
-         ['distill.py', '06_ensemble_cct_cleared.csv', 'descartadas/ensemble_cct_cleared_base.csv',
+         ['ensemble.py', 'discarded/ensemble_cct_cleared_base.csv', 'phys_noline', 'int', 'phys_noline_small', '+cct'],
+         ['distill.py', '06_ensemble_cct_cleared.csv', 'discarded/ensemble_cct_cleared_base.csv',
           'phys_noline', 'int', 'phys_noline_small']]
 for step in STEPS:
     t0 = time.time()

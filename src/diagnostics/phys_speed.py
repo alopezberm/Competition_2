@@ -1,3 +1,5 @@
+"""Diagnostic: simulator speed vs accuracy (time step, horizon, bisection steps) on a quarter of the training events:
+run time, AUC of t_c - CCT and accuracy at the true clearing time. Chose dt = 5 ms, 1.5 s, 7 bisection steps."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from phys_sim import *

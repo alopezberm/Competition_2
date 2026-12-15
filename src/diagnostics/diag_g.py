@@ -1,3 +1,6 @@
+"""Diagnostic: how well g(x_w, t_c) separates the outcomes once the clearing time is known.
+Out-of-fold AUC and log loss per window, with g evaluated at the TRUE clearing time, on slow-clearing events
+(t_c > 200 ms). Writes cache/oof_g_truetc.npy."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model2 import *

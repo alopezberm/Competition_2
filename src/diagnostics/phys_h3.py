@@ -1,3 +1,6 @@
+"""Diagnostic: inertia of G3 after the refurbishment (test period, November-December).
+Scales G3's unit inertia from 1.0 to 0.4 and compares the measured and simulated fault-on angle drift between
+bus 9 and bus 4, per 10-day period. The best match from late November gives the 0.68 factor used in preprocess.h_mult."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from phys_inertia import *

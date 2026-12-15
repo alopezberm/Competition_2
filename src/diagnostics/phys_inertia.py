@@ -1,6 +1,7 @@
+"""Diagnostic: measured vs simulated angle drift at the PMU buses between the 5th and 10th fault-on frames
+(after the inception jump), per 10-day period, train and test. Its helpers are used by phys_h3.py and phys_h3b.py."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-"""Diagnostic: measured vs simulated PMU-bus angle drift during the first 100 ms of the fault."""
 from phys_sim import *
 from build import load_feats
 

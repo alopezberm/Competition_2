@@ -1,3 +1,5 @@
+"""Diagnostic: inertia scaled by the units online vs full-plant inertia: accuracy and AUC of the simulated CCT
+(quarter of the training events). Scaling by the units online is better, so event_state uses it."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from phys_sim import *

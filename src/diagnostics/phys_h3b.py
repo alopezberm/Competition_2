@@ -1,3 +1,5 @@
+"""Diagnostic: day-by-day ratio of measured to simulated fault-on angle drift (bus 9 - bus 4), 1 November to
+7 December, to date the change in G3's inertia (refurbishment completed 26 November)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from phys_inertia import *

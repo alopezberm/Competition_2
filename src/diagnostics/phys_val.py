@@ -1,3 +1,5 @@
+"""Diagnostic: validation of the simulator on all training events: fault-location fit error, accuracy of the
+simulated outcome at the true clearing time, and AUC of t_c - CCT overall and per line. Writes cache/phys_val.npy."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from phys_sim import *

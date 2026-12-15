@@ -1,0 +1,25 @@
+# Course material (not ours to redistribute)
+course_content/
+
+# Competition files from the organiser (data and brief are subject to the competition rules)
+data/
+docs/competition/
+notebooks/starter_notebook.ipynb
+
+# Generated artefacts (rebuilt by `python src/run_all.py`)
+cache/
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
